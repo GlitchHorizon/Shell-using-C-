@@ -108,17 +108,18 @@ int main()
             {
                 perror("waitpid");
             }
+
             if (WIFSTOPPED(status))
             {
                 std::cout << "\n[Process" << pid << "stopped]\n";
-                if (sigaction(SIGTTOU, &sa_ignore, &sa_old) < 0)
-                    perror("sigaction(ignore2)");
-                if (tcsetpgrp(STDIN_FILENO, shell_pgid) < 0)
-                    perror("tcsetpgrp(restore)");
-                if (sigaction(SIGTTOU, &sa_old, nullptr) < 0)
-                    perror("sigaction(restore2)");
             }
-
+            
+            if (sigaction(SIGTTOU, &sa_ignore, &sa_old) < 0)
+                perror("sigaction(ignore2)");
+            if (tcsetpgrp(STDIN_FILENO, shell_pgid) < 0)
+                perror("tcsetpgrp(restore)");
+            if (sigaction(SIGTTOU, &sa_old, nullptr) < 0)
+                perror("sigaction(restore2)");
             // tcsetpgrp(STDIN_FILENO, shell_pgid);
             // for (const auto& t : tokens){
             //     std::cout << "Token: " << t << std::endl;
